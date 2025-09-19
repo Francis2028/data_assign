@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function sumDistinctElements(set1, set2) {
+    // Create sets from both arrays
+    const setA = new Set(set1);
+    const setB = new Set(set2);
+    
+    let sum = 0;
+    
+    // Add elements from set1 that are not in set2
+    for (let num of setA) {
+        if (!setB.has(num)) {
+            sum += num;
+        }
+    }
+    
+    // Add elements from set2 that are not in set1
+    for (let num of setB) {
+        if (!setA.has(num)) {
+            sum += num;
+        }
+    }
+    
+    return sum;
+}
+
+// Test with the given example
+const set1 = [3, 1, 7, 9];
+const set2 = [2, 4, 1, 9, 3];
+console.log(sumDistinctElements(set1, set2)); // Output: 13
+    </script>
+</body>
+</html>
